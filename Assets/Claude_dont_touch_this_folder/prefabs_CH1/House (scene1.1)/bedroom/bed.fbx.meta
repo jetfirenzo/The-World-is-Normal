@@ -3,7 +3,12 @@ guid: b5181373ec91fa147a2be9ced2148dc5
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Var_03_BaseColor_4k-min
+    second: {fileID: 2800000, guid: e799f3b65fac36e42a4f44fd122d2833, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

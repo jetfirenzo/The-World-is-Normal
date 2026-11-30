@@ -3,7 +3,17 @@ guid: 05235032b70b02a4ab9d39b45d57d6d6
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Pale yellow
+    second: {fileID: 2800000, guid: 84d00641218993d4bb3ce37831a995b5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Wood
+    second: {fileID: 2800000, guid: 063f35c9b8ee43945b4be913516c0852, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

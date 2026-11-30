@@ -3,7 +3,12 @@ guid: c99ea99b2fa90d34e8862c5c575c80fa
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Wood1_Albedo
+    second: {fileID: 2800000, guid: 1797a0d758b29624bb7ad047396f3a14, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
