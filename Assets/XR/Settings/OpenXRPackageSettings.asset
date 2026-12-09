@@ -360,6 +360,28 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+--- !u!114 &-7274760082186459956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 410483533f4897b459eb01d117d7e356, type: 3}
+  m_Name: HTCViveTrackerProfile Standalone
+  m_EditorClassIdentifier: Assembly-CSharp::UnityEngine.XR.OpenXR.Features.Interactions.HTCViveTrackerProfile
+  m_enabled: 0
+  nameUi: HTC Vive Tracker Profile
+  version: 0.0.1
+  featureIdInternal: com.massive.openxr.feature.input.htcvivetracker
+  openxrExtensionStrings: XR_HTCX_vive_tracker_interaction
+  company: MASSIVE
+  priority: 0
+  targetOpenXRApiVersion: 
+  required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &-7169320004640807097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -778,8 +800,19 @@ MonoBehaviour:
   features:
   - {fileID: 8736661028334727731}
   - {fileID: 3598254934845347770}
+  - {fileID: 5694542534921714240}
+  - {fileID: 640515740571313385}
   - {fileID: 1170704673688743257}
+  - {fileID: 4644294776045329210}
+  - {fileID: 668718019982724372}
+  - {fileID: -3347665637271444152}
+  - {fileID: 3461780018866010449}
+  - {fileID: -8441756491832463760}
   - {fileID: 5153017048313567732}
+  - {fileID: 8376453235171060752}
+  - {fileID: 1272759196054412459}
+  - {fileID: -6771768447581595333}
+  - {fileID: 5750272016634529490}
   - {fileID: -8705318006256794946}
   - {fileID: 6481653220666705815}
   - {fileID: 7393116930172532905}
@@ -789,6 +822,8 @@ MonoBehaviour:
   - {fileID: 3344995148386438684}
   - {fileID: 6389727029650002286}
   - {fileID: -4166740740631445519}
+  - {fileID: 1701381393885919901}
+  - {fileID: -4265878451504698538}
   - {fileID: -8999059302058509960}
   - {fileID: -5212364890371797913}
   - {fileID: 3837512152752227827}
@@ -801,11 +836,13 @@ MonoBehaviour:
   - {fileID: -6300852659050339468}
   - {fileID: -4782912542820276973}
   - {fileID: 1109513913212486038}
+  - {fileID: -8981222814213123365}
   - {fileID: -500553951895718075}
   - {fileID: 8461216366325073885}
   - {fileID: -8385369577385903398}
   - {fileID: -2778858118241658710}
   - {fileID: 430188747721659633}
+  - {fileID: -6423088942143991757}
   - {fileID: 750856212347791325}
   - {fileID: 2821238428615573753}
   - {fileID: -7677771197093365762}
@@ -815,22 +852,7 @@ MonoBehaviour:
   - {fileID: 6854443372140345734}
   - {fileID: 8347051584439025853}
   - {fileID: 2684350569200705238}
-  - {fileID: -8981222814213123365}
-  - {fileID: -6423088942143991757}
-  - {fileID: -8441756491832463760}
-  - {fileID: 668718019982724372}
-  - {fileID: 5694542534921714240}
-  - {fileID: 640515740571313385}
-  - {fileID: -3347665637271444152}
-  - {fileID: 8376453235171060752}
-  - {fileID: -6771768447581595333}
-  - {fileID: 3461780018866010449}
-  - {fileID: 4644294776045329210}
-  - {fileID: 1272759196054412459}
-  - {fileID: 5750272016634529490}
-  - {fileID: -4265878451504698538}
-  - {fileID: 1701381393885919901}
-  - {fileID: 1273202096456259079}
+  - {fileID: -7274760082186459956}
   customLoaderName: 
   m_renderMode: 0
   m_latencyOptimization: 0
@@ -3114,7 +3136,7 @@ MonoBehaviour:
   - {fileID: -2212892887676902865}
   - {fileID: -5968944959780356459}
   - {fileID: -8191708246859132006}
-  - {fileID: 3928663462642625687}
+  - {fileID: 0}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
