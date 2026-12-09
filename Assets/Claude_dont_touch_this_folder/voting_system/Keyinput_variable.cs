@@ -12,7 +12,7 @@ public class Keyinput_variable : MonoBehaviour
         speelAf.Enable();
     }
 
-    void OnDisable()
+    void OnDisable()    
     {
         speelAf.Disable();
     }
