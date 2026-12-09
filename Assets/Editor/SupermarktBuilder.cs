@@ -87,6 +87,43 @@ public static class SupermarktBuilder
             Box("Lampje", kassa, new Vector3(0, 1.6f, 1.0f), new Vector3(0.15f, 0.4f, 0.15f), "Groen");
         }
 
+        // NPC's: caissières achter de kassa's en klanten die door de gangpaden lopen.
+        var npcs = new GameObject("NPCs").transform;
+        string[] shirts = { "Rood", "Geel", "Groen", "Oranje", "Paars", "Wit", "Blauw" };
+        for (int k = 0; k < 3; k++)
+            Npc($"Caissiere_{k + 1}", npcs, new Vector3(-4.3f + k * 2.5f, 0f, -5f), -90f, "Kassa", null); // staat naast de band, kijkt naar de klant
+
+        var paden = new GameObject("NPC_Paden").transform;
+        float[] gangpaden = { -5.5f, -2.5f, 0.5f, 3.5f };
+        for (int i = 0; i < gangpaden.Length; i++)
+        {
+            float x = gangpaden[i];
+            var pts = new[]
+            {
+                Waypoint(paden, $"Gang{i + 1}_A", new Vector3(x, 0, -2.5f), 0f),
+                Waypoint(paden, $"Gang{i + 1}_B", new Vector3(x, 0, 1.5f), 0f),
+                Waypoint(paden, $"Gang{i + 1}_C", new Vector3(x, 0, 5.5f), 0f),
+            };
+            Npc($"Klant_Gang{i + 1}", npcs, pts[i % 3].position, 0f, shirts[i], pts, walkSpeed: 0.9f + 0.15f * i);
+        }
+        // Eén klant langs het koelvak (kijkt naar de melk), één die een rondje loopt voor de kassa's.
+        var koelPad = new[]
+        {
+            Waypoint(paden, "Koel_A", new Vector3(-6f, 0, 6.2f), -90f),
+            Waypoint(paden, "Koel_B", new Vector3(0f, 0, 6.2f), -90f),
+            Waypoint(paden, "Koel_C", new Vector3(6f, 0, 6.2f), -90f),
+        };
+        Npc("Klant_Koelvak", npcs, koelPad[1].position, 90f, shirts[4], koelPad, walkSpeed: 0.8f);
+        var rondje = new[]
+        {
+            Waypoint(paden, "Rond_A", new Vector3(-8f, 0, -3.2f), 0f),
+            Waypoint(paden, "Rond_B", new Vector3(8f, 0, -3.2f), 0f),
+            Waypoint(paden, "Rond_C", new Vector3(8f, 0, -6.5f), 0f),
+            Waypoint(paden, "Rond_D", new Vector3(3f, 0, -6.5f), 0f),
+        };
+        var r = Npc("Klant_Rondje", npcs, rondje[0].position, 90f, shirts[5], rondje, walkSpeed: 1.2f);
+        r.GetComponent<NpcShopper>().pingPong = false;
+
         // Speler: CharacterController + WASD (SimpleWalker), staat net binnen de ingang.
         var speler = new GameObject("Speler");
         speler.transform.position = new Vector3(0f, 0f, -7f);
@@ -188,6 +225,7 @@ public static class SupermarktBuilder
         Mat("Groen", new Color(0.2f, 0.7f, 0.25f));
         Mat("Oranje", new Color(0.95f, 0.5f, 0.1f));
         Mat("Paars", new Color(0.55f, 0.25f, 0.7f));
+        Mat("Huid", new Color(0.93f, 0.76f, 0.62f));
     }
 
     static void Mat(string name, Color color)
@@ -208,6 +246,47 @@ public static class SupermarktBuilder
         mat.SetColor(mat.HasProperty("_BaseColor") ? "_BaseColor" : "_Color", color);
         EditorUtility.SetDirty(mat);
         M[name] = mat;
+    }
+
+    /// <summary>Een greybox-persoon (shirt-capsule + hoofd met ogen). Zonder waypoints blijft hij staan en kijkt rond.</summary>
+    static GameObject Npc(string name, Transform parent, Vector3 pos, float yaw, string shirt, Transform[] waypoints, float walkSpeed = 1.1f)
+    {
+        var root = new GameObject(name);
+        root.transform.SetParent(parent, false);
+        root.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, yaw, 0f));
+
+        var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        body.name = "Lijf";
+        body.transform.SetParent(root.transform, false);
+        body.transform.localPosition = new Vector3(0f, 0.8f, 0f);
+        body.transform.localScale = new Vector3(0.5f, 0.8f, 0.4f);
+        body.GetComponent<Renderer>().sharedMaterial = M[shirt];
+
+        var head = new GameObject("Hoofd").transform;
+        head.SetParent(root.transform, false);
+        head.localPosition = new Vector3(0f, 1.65f, 0f);
+        var face = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        face.name = "Gezicht";
+        Object.DestroyImmediate(face.GetComponent<Collider>());
+        face.transform.SetParent(head, false);
+        face.transform.localScale = Vector3.one * 0.3f;
+        face.GetComponent<Renderer>().sharedMaterial = M["Huid"];
+        var eyes = Box("Ogen", head, new Vector3(0f, 0.03f, 0.14f), new Vector3(0.18f, 0.04f, 0.03f), "Zwart");
+        Object.DestroyImmediate(eyes.GetComponent<Collider>());
+
+        var npc = root.AddComponent<NpcShopper>();
+        npc.waypoints = waypoints;
+        npc.walkSpeed = walkSpeed;
+        npc.head = head;
+        return root;
+    }
+
+    static Transform Waypoint(Transform parent, string name, Vector3 pos, float yaw)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, yaw, 0f));
+        return go.transform;
     }
 
     static GameObject Box(string name, Transform parent, Vector3 pos, Vector3 size, string mat)
