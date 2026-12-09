@@ -9,6 +9,7 @@ public class Keyinput_variable : MonoBehaviour
     void OnEnable()
     {
         speelAf.performed += ctx => audioSource.Play();
+        Debug.Log("input detected");
         speelAf.Enable();
     }
 

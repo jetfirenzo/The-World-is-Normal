@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class ZoneActivator : MonoBehaviour
 {
-    public Keyinput_variable doelScript;
+    public GameObject doelScript;
     public float duur = 10f;
 
     private bool gebruikt = false;
@@ -20,10 +20,10 @@ public class ZoneActivator : MonoBehaviour
     IEnumerator ActiveerTijdelijk()
     {
         Debug.Log("event IEnumerator started");
-        doelScript.enabled = true;
+        doelScript.SetActive(true);
         Debug.Log("vote_window start");
         yield return new WaitForSeconds(duur);
         Debug.Log("vote_window end");
-        doelScript.enabled = false;
+        doelScript.SetActive(false);
     }
 }
