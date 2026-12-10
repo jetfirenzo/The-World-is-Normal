@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Choice1_pickup_throwAway : MonoBehaviour
 {
-    [Header("Optional UI")]
 
     public void PickUpNote(GameObject noteObject)
     {
