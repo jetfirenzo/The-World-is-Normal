@@ -28669,6 +28669,21 @@ MonoBehaviour:
       m_EnablePokeAngleThreshold: 1
       m_PokeAngleThreshold: 45
     m_Variable: {fileID: 0}
+--- !u!114 &4417001122334455667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7075675840729877135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46f1e77e94b1e7143881348b9489818f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::AudienceSpeakerMirror
+  source: {fileID: 919132148281580901}
+  deviceNameContains: Speakers
+  volume: 1
 --- !u!1 &7075675840729877135
 GameObject:
   m_ObjectHideFlags: 0
@@ -28683,6 +28698,7 @@ GameObject:
   - component: {fileID: 899068488166547830}
   - component: {fileID: 6502061168457438330}
   - component: {fileID: 7926304015307568677}
+  - component: {fileID: 4417001122334455667}
   m_Layer: 0
   m_Name: ClockButton
   m_TagString: Untagged

@@ -27,9 +27,14 @@ public class AudienceDisplay : MonoBehaviour
 
     void Start()
     {
+        // Nooit naar de VR-headset renderen
+        _cam.stereoTargetEye = StereoTargetEyeMask.None;
+
         if (Display.displays.Length > 1)
         {
-            Display.displays[1].Activate();
+            // Display 0 is altijd actief; activeer de extra schermen (alleen effect in een build)
+            for (int i = 1; i < Display.displays.Length; i++)
+                Display.displays[i].Activate();
             _cam.targetDisplay = 1;
             Debug.Log($"[AudienceDisplay] Publiekscamera op scherm 2 ({Display.displays[1].systemWidth}x{Display.displays[1].systemHeight}).");
         }
