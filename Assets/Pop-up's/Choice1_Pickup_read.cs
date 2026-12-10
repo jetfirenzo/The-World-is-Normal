@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerNoteHandler : MonoBehaviour
 {
-    [Header("Optional UI")]
+   
     public GameObject noteReaderPanel; // UI panel that shows the note's text
 
     public void PickUpNote(GameObject noteObject)
