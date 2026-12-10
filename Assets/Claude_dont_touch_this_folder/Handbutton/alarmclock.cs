@@ -9,6 +9,9 @@ public class AlarmClock : MonoBehaviour
     public AudioSource radioAudio;
 
     [Header("Automatic Audio Detection")]
+
+    [Tooltip("Versterkt het audiosignaal voor de detectie (hoort de speler niet)")]
+    public float inputGain = 15f;
     //Ardiono Script
     [Range(0.01f, 0.5f)]
     public float sensitivity = 0.25f;
@@ -61,6 +64,7 @@ public class AlarmClock : MonoBehaviour
     private int currentHapticRequest = -1;
 
     private const int vestPosition = 0;
+    private bool wasPlaying = false;
 
 
 
@@ -96,13 +100,26 @@ public class AlarmClock : MonoBehaviour
 
     void Update()
     {
-        if (isRinging && radioAudio != null &&
-            radioAudio.isPlaying)
+        bool playing = radioAudio != null && radioAudio.isPlaying;
+
+        // Audio is (opnieuw) gestart door DelayedLoopingSound
+        if (playing && !wasPlaying)
+        {
+            ResetDetection();
+            isRinging = true;
+            Debug.Log("Alarm-audio gestart, detectie aan!");
+        }
+        wasPlaying = playing;
+
+        if (isRinging && playing)
         {
             AnalyseAudio();
         }
         else
         {
+            if (Time.frameCount % 60 == 0)
+                Debug.Log($"Geen analyse: isRinging={isRinging}, isPlaying={(radioAudio != null && radioAudio.isPlaying)}");
+
             SetLed(false);
             StopCurrentHaptic();
         }
@@ -150,7 +167,7 @@ public class AlarmClock : MonoBehaviour
             sum += audioSamples[i] * audioSamples[i];
         }
 
-        float rms = Mathf.Sqrt(sum / audioSamples.Length);
+        float rms = Mathf.Sqrt(sum / audioSamples.Length) * inputGain;
 
         float smoothingSpeed = rms > audioLevel
             ? attackSpeed
@@ -169,6 +186,9 @@ public class AlarmClock : MonoBehaviour
 
         float releaseThreshold = noiseFloor +
             (referencePeak - noiseFloor) * releaseRatio;
+        
+        if (Time.frameCount % 30 == 0)
+            Debug.Log($"RMS: {rms:F3}  level: {audioLevel:F3}  drempel: {dynamicThreshold:F3}  release: {releaseThreshold:F3}  armed: {isArmed}");
 
         if (isArmed &&
             audioLevel > previousAudioLevel &&
@@ -265,7 +285,7 @@ public class AlarmClock : MonoBehaviour
         );
 
         Debug.Log("Haptic request ID: " + currentHapticRequest);
-        Debug.Log("Haptic intensity: " + intensity);
+        Debug.Log($"TRIL door '{gameObject.name}' op audio '{radioAudio.name}', intensiteit {intensity}", gameObject);
     }
 
     void StopCurrentHaptic()
