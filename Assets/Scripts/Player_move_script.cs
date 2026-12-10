@@ -22,7 +22,7 @@ public class Player_move_script : MonoBehaviour
         swerveAmount = Mathf.Clamp(swerveAmount, -maxSwerveAmount, maxSwerveAmount);
         transform.Translate(swerveAmount, 0, 0);
         // You can, of course, call this whatever you'd like.
-        [SerializeField] private float verticalSpeed;
+        [SerializeField] public float verticalSpeed;
 
          float swerveAmount = Time.deltaTime * swerveSpeed * _swerveInputSystem.MoveFactorX;
          swerveAmount = Mathf.Clamp(swerveAmount, -maxSwerveAmount, maxSwerveAmount);
