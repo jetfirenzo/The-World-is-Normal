@@ -386,7 +386,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &15328234
 Transform:
   m_ObjectHideFlags: 0
@@ -14598,6 +14598,71 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 52.633, y: 445.642, z: 0.292}
+--- !u!1001 &1701145052
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 771874032483817812, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_Name
+      value: L_elbow_tracker
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263899042347130998, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.6725768
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263899042347130998, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.0978979
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263899042347130998, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.7057765
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263899042347130998, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263899042347130998, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263899042347130998, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263899042347130998, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263899042347130998, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263899042347130998, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263899042347130998, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8645921598534888701, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8645921598534888701, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0698b4f051b43aa438cebd8ea77d5c57, type: 3}
 --- !u!1001 &1738501732
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28962,6 +29027,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlarmClock
   radioAudio: {fileID: 919132148281580901}
+  inputGain: 15
   sensitivity: 0.25
   releaseRatio: 0.45
   minimumTriggerLevel: 0.05
@@ -29344,3 +29410,4 @@ SceneRoots:
   - {fileID: 563858513}
   - {fileID: 4612786475171063}
   - {fileID: 970389323}
+  - {fileID: 1701145052}
