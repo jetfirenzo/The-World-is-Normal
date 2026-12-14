@@ -9,28 +9,43 @@ using UnityEngine;
 public class DelayedLoopingSound : MonoBehaviour
 {
     [Header("Sounds")]
+    [Tooltip("The main sound that loops.")]
+    [SerializeField] private AudioClip clip;
     [Tooltip("The sound that starts shortly after the main one and loops alongside it.")]
-    [SerializeField] private AudioClip afterPressClip;
+    [SerializeField] private AudioClip layerClip;
+    [Tooltip("The sound that plays once after the loops are turned off.")]
+    [SerializeField] private AudioClip nextClip;
 
     [Header("Timing")]
     [Tooltip("Seconds to wait after the game starts before the main loop begins.")]
-    [SerializeField] private float startDelay = 17f;
+    [SerializeField] private float startDelay = 18f;
     [Tooltip("Seconds after the main loop starts before the layered sound joins in.")]
     [SerializeField] private float layerDelay = 1f;
     [Tooltip("Seconds to wait after the loops are turned off before the next sound plays.")]
     [SerializeField] private float nextSoundDelay = 2f;
 
-    [SerializeField]
-    private AudioSource radioSource;
-    [SerializeField]
-    private AudioSource theVoiceSource;
+
+    private AudioSource audioSource;   // main loop + final sound
+    private AudioSource layerSource;   // layered loop
     private Coroutine delayRoutine;
     private Coroutine layerRoutine;
-
-    [SerializeField] private AlarmClock clockScript;
-
-    private bool secondRun;
     private Coroutine nextRoutine;
+
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+        audioSource.clip = clip;
+        audioSource.loop = true;          // keep repeating once started
+        audioSource.playOnAwake = false;  // don't start immediately
+
+        // A second AudioSource is needed so two sounds can play at the same time.
+        // It copies the main source's volume and mixer settings.
+        layerSource = gameObject.AddComponent<AudioSource>();
+        layerSource.clip = layerClip;
+        layerSource.loop = false;
+        layerSource.playOnAwake = false;
+        layerSource.outputAudioMixerGroup = audioSource.outputAudioMixerGroup;
+    }
 
     private void Start()
     {
@@ -47,10 +62,9 @@ public class DelayedLoopingSound : MonoBehaviour
     // Starts the main loop now and the layered loop after layerDelay.
     private void StartLoops()
     {
-        radioSource.Play();
+        audioSource.Play();
 
-
-        if (afterPressClip != null)
+        if (layerClip != null)
         {
             if (layerRoutine != null) StopCoroutine(layerRoutine);
             layerRoutine = StartCoroutine(PlayLayerAfterDelay());
@@ -60,16 +74,14 @@ public class DelayedLoopingSound : MonoBehaviour
     private IEnumerator PlayLayerAfterDelay()
     {
         yield return new WaitForSeconds(layerDelay);
-        theVoiceSource.clip = afterPressClip;
-        theVoiceSource.Play();
+        layerSource.Play();
         layerRoutine = null;
     }
-
 
     // Call this from a UI button or another script to turn the loops off.
     public void StopSound()
     {
-        bool wasLooping = radioSource.isPlaying;
+        bool wasLooping = audioSource.isPlaying;
 
         // If the 20 seconds haven't passed yet, cancel the pending start too.
         if (delayRoutine != null)
@@ -77,7 +89,6 @@ public class DelayedLoopingSound : MonoBehaviour
             StopCoroutine(delayRoutine);
             delayRoutine = null;
         }
-        radioSource.Stop();
 
         // Cancel the layered sound if it hasn't joined in yet, and stop it if it has.
         if (layerRoutine != null)
@@ -85,23 +96,22 @@ public class DelayedLoopingSound : MonoBehaviour
             StopCoroutine(layerRoutine);
             layerRoutine = null;
         }
-        theVoiceSource.Stop();
+        layerSource.Stop();
 
-        clockScript.TurnOffAlarm();
+        audioSource.Stop();
 
         // Only play the follow-up sound if the loop was actually playing.
-        if (wasLooping && !secondRun)
+        if (wasLooping && nextClip != null)
         {
             nextRoutine = StartCoroutine(PlayNextAfterDelay());
         }
     }
 
-
+    
     private IEnumerator PlayNextAfterDelay()
     {
         yield return new WaitForSeconds(nextSoundDelay);
-        radioSource.Play();
-        secondRun = true;
+        audioSource.PlayOneShot(nextClip);
         nextRoutine = null;
     }
 }
