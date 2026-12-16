@@ -4132,7 +4132,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: cf05b2158505a5e48844e2fee5e3819a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.845
+      value: 5.982
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: cf05b2158505a5e48844e2fee5e3819a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4140,7 +4140,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: cf05b2158505a5e48844e2fee5e3819a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.081
+      value: -2.058
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: cf05b2158505a5e48844e2fee5e3819a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -6522,15 +6522,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f85887389e5569b4bbd3d2822a241203, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.71216
+      value: 8.723164
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f85887389e5569b4bbd3d2822a241203, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.019999504
+      value: 0.0010469072
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f85887389e5569b4bbd3d2822a241203, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.2392701
+      value: -1.2501884
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f85887389e5569b4bbd3d2822a241203, type: 3}
       propertyPath: m_LocalRotation.w
@@ -12683,6 +12683,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 7990c55f37117a14b9829736b7db0508, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4172829d375ab244182fd91f42787074, type: 2}
     - target: {fileID: 919132149155446097, guid: 7990c55f37117a14b9829736b7db0508, type: 3}
       propertyPath: m_Name
       value: Barblad
