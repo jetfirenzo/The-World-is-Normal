@@ -13,8 +13,11 @@ public class SimpleWalker : MonoBehaviour
     public float walkSpeed = 2.5f;
     public float runSpeed = 5f;
     public float mouseSensitivity = 0.12f;
+    [Tooltip("m/s² om op snelheid te komen en te stoppen. 0 = direct.")]
+    public float versnelling = 0f;
 
     CharacterController _cc;
+    Vector3 _snelheid;
     float _yaw, _pitch, _fall;
 
     void Start()
@@ -54,12 +57,19 @@ public class SimpleWalker : MonoBehaviour
         input = Vector2.ClampMagnitude(input, 1f);
 
         float speed = kb.leftShiftKey.isPressed ? runSpeed : walkSpeed;
-        Vector3 move = (transform.right * input.x + transform.forward * input.y) * speed;
+        Vector3 doel = (transform.right * input.x + transform.forward * input.y) * speed;
+        // Zacht optrekken en afremmen; 0 = direct op snelheid (zoals vroeger).
+        _snelheid = versnelling > 0f ? Vector3.MoveTowards(_snelheid, doel, versnelling * Time.deltaTime) : doel;
 
         if (_cc.isGrounded && _fall < 0f) _fall = -1f;
         _fall += Physics.gravity.y * Time.deltaTime;
-        move.y = _fall;
-        _cc.Move(move * Time.deltaTime);
+        var flags = _cc.Move((_snelheid + Vector3.up * _fall) * Time.deltaTime);
+        if ((flags & CollisionFlags.Sides) != 0 && versnelling > 0f)
+        {
+            // Langs een muur glijden in plaats van ertegenaan blijven duwen.
+            var v = _cc.velocity; v.y = 0f;
+            _snelheid = Vector3.ClampMagnitude(v, _snelheid.magnitude);
+        }
     }
 
     static void LockCursor(bool locked)

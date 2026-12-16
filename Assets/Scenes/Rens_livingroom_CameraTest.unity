@@ -3650,7 +3650,7 @@ GameObject:
   - component: {fileID: 443591557}
   - component: {fileID: 443591556}
   - component: {fileID: 443591555}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AudienceCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3751,7 +3751,7 @@ Camera:
     m_Bits: 4294967295
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 0
+  m_TargetDisplay: 1
   m_TargetEye: 3
   m_HDR: 1
   m_AllowMSAA: 1
@@ -17997,5 +17997,5 @@ SceneRoots:
   - {fileID: 1559179092}
   - {fileID: 1755923354}
   - {fileID: 879864667}
-  - {fileID: 443591558}
   - {fileID: 1549022153}
+  - {fileID: 443591558}

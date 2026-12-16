@@ -1131,7 +1131,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 410483533f4897b459eb01d117d7e356, type: 3}
   m_Name: HTCViveTrackerProfile Standalone
   m_EditorClassIdentifier: Assembly-CSharp::UnityEngine.XR.OpenXR.Features.Interactions.HTCViveTrackerProfile
-  m_enabled: 1
+  m_enabled: 0
   nameUi: HTC Vive Tracker Profile
   version: 0.0.1
   featureIdInternal: com.massive.openxr.feature.input.htcvivetracker

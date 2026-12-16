@@ -27,8 +27,11 @@ public class AudienceDisplay : MonoBehaviour
 
     void Start()
     {
-        // Nooit naar de VR-headset renderen
-        _cam.stereoTargetEye = StereoTargetEyeMask.None;
+        // Nooit naar de VR-headset renderen. In URP werkt stereoTargetEye niet; daar telt allowXRRendering.
+        if (UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline != null)
+            UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(_cam).allowXRRendering = false;
+        else
+            _cam.stereoTargetEye = StereoTargetEyeMask.None;
 
         if (Display.displays.Length > 1)
         {
