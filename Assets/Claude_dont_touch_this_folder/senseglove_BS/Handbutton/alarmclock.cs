@@ -332,6 +332,7 @@ public class AlarmClock : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.tag == "Hand") {
+            Debug.Log("hand and clock collision");
             delayedLoopingSound.StopSound();
         }
 
