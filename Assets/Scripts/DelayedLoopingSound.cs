@@ -39,6 +39,7 @@ public class DelayedLoopingSound : MonoBehaviour
 
     private IEnumerator PlayAfterDelay()
     {
+        Debug.Log("PlayNextAfterDelay gestart");
         yield return new WaitForSeconds(startDelay);
         StartLoops();
         delayRoutine = null;
@@ -92,6 +93,7 @@ public class DelayedLoopingSound : MonoBehaviour
         // Only play the follow-up sound if the loop was actually playing.
         if (wasLooping && !secondRun)
         {
+            Debug.Log("coroutineactivated");
             nextRoutine = StartCoroutine(PlayNextAfterDelay());
         }
     }
