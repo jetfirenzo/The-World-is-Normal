@@ -6998,6 +6998,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6526427377675964402, guid: b93a3ff16b1502642bdcb36996749b52, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7935136693708717033, guid: b93a3ff16b1502642bdcb36996749b52, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.799999
@@ -7010,6 +7014,10 @@ PrefabInstance:
       propertyPath: doelScript
       value: 
       objectReference: {fileID: 1480896042}
+    - target: {fileID: 8020788507851448877, guid: b93a3ff16b1502642bdcb36996749b52, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9786,9 +9794,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 212583487}
     m_Modifications:
+    - target: {fileID: 2022444786375396837, guid: cd320db595d6bea4db48c3c421b80086, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4594529120855641293, guid: cd320db595d6bea4db48c3c421b80086, type: 3}
       propertyPath: m_Name
       value: choice1_voting_trigger_area
+      objectReference: {fileID: 0}
+    - target: {fileID: 5652027617324507684, guid: cd320db595d6bea4db48c3c421b80086, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6087315805717761177, guid: cd320db595d6bea4db48c3c421b80086, type: 3}
       propertyPath: doelScript
@@ -18193,7 +18209,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7445036866150918551, guid: 355372a5b4272c642a5f53f2a146433c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -18671,6 +18688,10 @@ PrefabInstance:
     - target: {fileID: 5367718389205148240, guid: 4a33a25674d89954fadb7d46c9c08789, type: 3}
       propertyPath: m_Name
       value: sound
+      objectReference: {fileID: 0}
+    - target: {fileID: 7867138649825928484, guid: 4a33a25674d89954fadb7d46c9c08789, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.3479998
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
