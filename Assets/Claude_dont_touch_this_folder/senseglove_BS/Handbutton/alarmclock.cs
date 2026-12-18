@@ -8,6 +8,9 @@ public class AlarmClock : MonoBehaviour
     [Header("Audio")]
     public AudioSource radioAudio;
 
+    [SerializeField]
+    DelayedLoopingSound delayedLoopingSound;
+
     [Header("Automatic Audio Detection")]
 
     [Tooltip("Versterkt het audiosignaal voor de detectie (hoort de speler niet)")]
@@ -70,7 +73,7 @@ public class AlarmClock : MonoBehaviour
 
     void Start()
     {
-        Debug.Log("ALARM START SCRIPT");
+        Debug.Log(radioAudio);
 
         if (radioAudio == null)
         {
@@ -124,7 +127,7 @@ public class AlarmClock : MonoBehaviour
             StopCurrentHaptic();
         }
     }
-
+    
     public void TurnOffAlarm()
     {
         if (!isRinging)
@@ -325,5 +328,13 @@ public class AlarmClock : MonoBehaviour
         {
             serial.Close();
         }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.tag == "Hand") {
+            Debug.Log("hand and clock collision");
+            delayedLoopingSound.StopSound();
+        }
+
     }
 }
