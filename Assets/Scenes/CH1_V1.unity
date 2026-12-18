@@ -9189,6 +9189,80 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.020000009, y: 0.080000594, z: 0.7833338}
   m_Center: {x: 0.0000000033073628, y: 0.030000197, z: 0.38166687}
+--- !u!1001 &983961869
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.6731915
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.6731915
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.6731915
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.584
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.04865972
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.4450629
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -180
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 65702495048144492, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+      propertyPath: m_Name
+      value: Fridge Smart making
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: -8700617353114198275, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2717fbeb3ec73fb479b87f7f72a05e4f, type: 3}
 --- !u!1001 &990350078
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19286,4 +19360,5 @@ SceneRoots:
   - {fileID: 1881711276}
   - {fileID: 212583487}
   - {fileID: 1975216405}
+  - {fileID: 983961869}
   - {fileID: 2126154018}
