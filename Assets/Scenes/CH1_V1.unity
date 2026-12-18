@@ -5742,7 +5742,7 @@ Transform:
   m_GameObject: {fileID: 579660005}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 2.9560926, y: 1.4439999, z: -0.43796682}
+  m_LocalPosition: {x: 2.897, y: 1.4439999, z: -0.438}
   m_LocalScale: {x: 0.9, y: 0.85, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9344,6 +9344,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8510923804746965577, guid: f76be90eb722f104fbbfb1696d94ff02, type: 3}
       insertIndex: -1
       addedObject: {fileID: 990350085}
+    - targetCorrespondingSourceObject: {fileID: -8510923804746965577, guid: f76be90eb722f104fbbfb1696d94ff02, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 990350087}
   m_SourcePrefab: {fileID: 100100000, guid: f76be90eb722f104fbbfb1696d94ff02, type: 3}
 --- !u!1 &990350079 stripped
 GameObject:
@@ -9543,6 +9546,27 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!65 &990350087
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990350079}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.008192053, y: 0.0031399562, z: 0.008192053}
+  m_Center: {x: -0.0000013982624, y: 0.0016847437, z: -0.0009053685}
 --- !u!1001 &1006260279
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12691,7 +12715,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5a223c3bf319a02449853bf2a661cc3f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.20523
+      value: -0.24
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5a223c3bf319a02449853bf2a661cc3f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -18787,7 +18811,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6269748815801143802, guid: b2a43486f5b5bae4aa46995d26d03785, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.6548173
+      value: -2.598
       objectReference: {fileID: 0}
     - target: {fileID: 6269748815801143802, guid: b2a43486f5b5bae4aa46995d26d03785, type: 3}
       propertyPath: m_LocalPosition.y
